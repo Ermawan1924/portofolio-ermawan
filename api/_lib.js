@@ -1,10 +1,19 @@
 const crypto = require("crypto");
 const SEED = require("./_seed.json");
-const RURL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const RTOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// accepts KV_REST_API_* / UPSTASH_REDIS_REST_* with or without a custom prefix (e.g. STORAGE_KV_REST_API_URL)
+const find = re => { const k = Object.keys(process.env).find(k => re.test(k)); return k ? process.env[k] : undefined; };
+const RURL = find(/(KV_REST_API_URL|UPSTASH_REDIS_REST_URL)$/);
+const RTOK = find(/(KV_REST_API_TOKEN|UPSTASH_REDIS_REST_TOKEN)$/);
 const PASS = process.env.ADMIN_PASSWORD, SECRET = process.env.SESSION_SECRET;
-const CONF_MSG = "Server not configured: set ADMIN_PASSWORD, SESSION_SECRET (16+ chars), connect an Upstash Redis database, then redeploy.";
-const configured = () => !!(PASS && SECRET && SECRET.length >= 16 && RURL && RTOK);
+const missing = () => {
+  const m = [];
+  if (!PASS) m.push("ADMIN_PASSWORD");
+  if (!SECRET) m.push("SESSION_SECRET"); else if (SECRET.length < 16) m.push("SESSION_SECRET (must be 16+ characters)");
+  if (!RURL) m.push("Redis URL (KV_REST_API_URL)");
+  if (!RTOK) m.push("Redis token (KV_REST_API_TOKEN)");
+  return m;
+};
+const configured = () => !missing().length;
 
 // Redis over Upstash REST (pipeline), no SDK needed
 async function redis(cmds) {
@@ -26,7 +35,7 @@ const ip = q => String(q.headers["x-real-ip"] || (q.headers["x-forwarded-for"] |
 const handler = (methods, fn) => async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (!methods.includes(req.method)) return res.status(405).json({ error: "method not allowed" });
-  if (!configured()) return res.status(500).json({ error: CONF_MSG });
+  if (!configured()) return res.status(500).json({ error: "Server not configured. Missing: " + missing().join(", ") + ". Set them in Vercel (Production), then redeploy." });
   try { await fn(req, res); } catch (e) { console.error(e); if (!res.headersSent) res.status(500).json({ error: "server error" }); }
 };
 
@@ -62,4 +71,4 @@ async function read() {
   c.settings = { ...SEED.settings, ...(c.settings || {}) };
   return c;
 }
-module.exports = { PASS, CONF_MSG, configured, redis, eq, token, authed, cookie, ip, handler, clean, read };
+module.exports = { PASS, configured, redis, eq, token, authed, cookie, ip, handler, clean, read };
