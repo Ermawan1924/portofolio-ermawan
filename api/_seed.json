@@ -3,7 +3,20 @@
     "lead": "DevOps Engineer & QA. I keep releases boring: Linux, Docker, CI/CD, OpenShift and monitoring that tells you what’s wrong before users do.",
     "openToWork": false,
     "openText": "Open to work",
-    "about": "DevOps-oriented IT Engineer with hands-on experience in Linux server administration, Docker, CI/CD pipelines, monitoring and application deployment. I manage containerized environments, configure Nginx reverse proxy, troubleshoot infrastructure issues and support deployment workflows across development and production."
+    "about": "DevOps-oriented IT Engineer with hands-on experience in Linux server administration, Docker, CI/CD pipelines, monitoring and application deployment. I manage containerized environments, configure Nginx reverse proxy, troubleshoot infrastructure issues and support deployment workflows across development and production.",
+    "name": "Ermawan Banyubiru",
+    "phrases": [
+      "whoami",
+      "docker compose up -d",
+      "kubectl rollout status",
+      "git push origin main",
+      "terraform plan"
+    ],
+    "contactLead": "Open to DevOps, platform and release engineering conversations.",
+    "booksIntro": "I like stories and histories about how large systems are built, fought over and fall apart. Filter by type.",
+    "footer": "© 2026 Ermawan Banyubiru · Jakarta / Bogor, Indonesia",
+    "skillsTitle": "The periodic table of my stack.",
+    "skillsIntro": "grouped by what they do. Click one to see where it shows up in my work history."
   },
   "projects": [
     {
@@ -131,80 +144,236 @@
     {
       "category": "Containers & Orchestration",
       "items": [
-        "Docker",
-        "Docker Compose",
-        "Kubernetes",
-        "OpenShift"
+        {
+          "name": "Docker",
+          "sym": "Dk",
+          "note": ""
+        },
+        {
+          "name": "Docker Compose",
+          "sym": "Dc",
+          "note": ""
+        },
+        {
+          "name": "Kubernetes",
+          "sym": "K8",
+          "note": ""
+        },
+        {
+          "name": "OpenShift",
+          "sym": "Os",
+          "note": ""
+        }
       ]
     },
     {
       "category": "CI/CD",
       "items": [
-        "Jenkins",
-        "GitLab CI/CD",
-        "GitHub Actions",
-        "Bamboo"
+        {
+          "name": "Jenkins",
+          "sym": "Jk",
+          "note": ""
+        },
+        {
+          "name": "GitLab CI/CD",
+          "sym": "Gl",
+          "note": ""
+        },
+        {
+          "name": "GitHub Actions",
+          "sym": "Ga",
+          "note": ""
+        },
+        {
+          "name": "Bamboo",
+          "sym": "Bm",
+          "note": ""
+        }
       ]
     },
     {
       "category": "Monitoring",
       "items": [
-        "Prometheus",
-        "Grafana",
-        "Node Exporter",
-        "cAdvisor",
-        "Alertmanager",
-        "OpenTelemetry"
+        {
+          "name": "Prometheus",
+          "sym": "Pm",
+          "note": ""
+        },
+        {
+          "name": "Grafana",
+          "sym": "Gf",
+          "note": ""
+        },
+        {
+          "name": "Node Exporter",
+          "sym": "Ne",
+          "note": ""
+        },
+        {
+          "name": "cAdvisor",
+          "sym": "Ca",
+          "note": ""
+        },
+        {
+          "name": "Alertmanager",
+          "sym": "Am",
+          "note": ""
+        },
+        {
+          "name": "OpenTelemetry",
+          "sym": "Ot",
+          "note": ""
+        }
       ]
     },
     {
       "category": "Security",
       "items": [
-        "Trivy",
-        "SonarQube",
-        "OpenCTI"
+        {
+          "name": "Trivy",
+          "sym": "Tv",
+          "note": ""
+        },
+        {
+          "name": "SonarQube",
+          "sym": "Sq",
+          "note": ""
+        },
+        {
+          "name": "OpenCTI",
+          "sym": "Oc",
+          "note": ""
+        }
       ]
     },
     {
       "category": "OS & Web",
       "items": [
-        "Linux",
-        "RHEL",
-        "Ubuntu Server",
-        "Windows Server",
-        "Nginx",
-        "Apache"
+        {
+          "name": "Linux",
+          "sym": "Lx",
+          "note": ""
+        },
+        {
+          "name": "RHEL",
+          "sym": "Rh",
+          "note": ""
+        },
+        {
+          "name": "Ubuntu Server",
+          "sym": "Ub",
+          "note": ""
+        },
+        {
+          "name": "Windows Server",
+          "sym": "Ws",
+          "note": ""
+        },
+        {
+          "name": "Nginx",
+          "sym": "Nx",
+          "note": ""
+        },
+        {
+          "name": "Apache",
+          "sym": "Ap",
+          "note": ""
+        }
       ]
     },
     {
       "category": "API Gateway",
       "items": [
-        "Kong",
-        "Tyk",
-        "HAProxy"
+        {
+          "name": "Kong",
+          "sym": "Kg",
+          "note": ""
+        },
+        {
+          "name": "Tyk",
+          "sym": "Tk",
+          "note": ""
+        },
+        {
+          "name": "HAProxy",
+          "sym": "Hp",
+          "note": ""
+        }
       ]
     },
     {
       "category": "Automation & Code",
       "items": [
-        "Ansible",
-        "Bash",
-        "Python",
-        "Node.js",
-        "PHP",
-        "Laravel"
+        {
+          "name": "Ansible",
+          "sym": "An",
+          "note": ""
+        },
+        {
+          "name": "Bash",
+          "sym": "Sh",
+          "note": ""
+        },
+        {
+          "name": "Python",
+          "sym": "Py",
+          "note": ""
+        },
+        {
+          "name": "Node.js",
+          "sym": "Nj",
+          "note": ""
+        },
+        {
+          "name": "PHP",
+          "sym": "Ph",
+          "note": ""
+        },
+        {
+          "name": "Laravel",
+          "sym": "Lv",
+          "note": ""
+        }
       ]
     },
     {
       "category": "Cloud, DB & Registry",
       "items": [
-        "AWS",
-        "VMware",
-        "PostgreSQL",
-        "MySQL",
-        "MongoDB",
-        "Harbor",
-        "Git"
+        {
+          "name": "AWS",
+          "sym": "Aw",
+          "note": ""
+        },
+        {
+          "name": "VMware",
+          "sym": "Vm",
+          "note": ""
+        },
+        {
+          "name": "PostgreSQL",
+          "sym": "Pg",
+          "note": ""
+        },
+        {
+          "name": "MySQL",
+          "sym": "My",
+          "note": ""
+        },
+        {
+          "name": "MongoDB",
+          "sym": "Mg",
+          "note": ""
+        },
+        {
+          "name": "Harbor",
+          "sym": "Hb",
+          "note": ""
+        },
+        {
+          "name": "Git",
+          "sym": "Gt",
+          "note": ""
+        }
       ]
     }
   ],
@@ -276,5 +445,61 @@
     "linkedin": "https://www.linkedin.com/in/ermawan-banyubiru-077841220/",
     "website": "https://ermawan-portofolio.vercel.app",
     "github": "https://github.com/Ermawan1924"
-  }
+  },
+  "terminal": [
+    {
+      "key": "role",
+      "value": "DevOps QA Engineer"
+    },
+    {
+      "key": "company",
+      "value": "Lawencon International"
+    },
+    {
+      "key": "os",
+      "value": "Linux (RHEL, Ubuntu)"
+    },
+    {
+      "key": "shell",
+      "value": "bash"
+    },
+    {
+      "key": "stack",
+      "value": "Docker · OpenShift · Jenkins"
+    },
+    {
+      "key": "cloud",
+      "value": "AWS · Kubernetes"
+    },
+    {
+      "key": "uptime",
+      "value": "3+ years in IT"
+    },
+    {
+      "key": "location",
+      "value": "Bogor / Jakarta, ID"
+    }
+  ],
+  "roleYaml": [
+    {
+      "key": "role",
+      "value": "DevOps QA Engineer"
+    },
+    {
+      "key": "company",
+      "value": "Lawencon International"
+    },
+    {
+      "key": "stack",
+      "value": "[Bamboo, OpenShift, Helm]"
+    },
+    {
+      "key": "focus",
+      "value": "release readiness"
+    },
+    {
+      "key": "previously",
+      "value": "DevOps Engineer @ NTX"
+    }
+  ]
 }

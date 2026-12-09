@@ -42,6 +42,11 @@ const handler = (methods, fn) => async (req, res) => {
 // validation / sanitising
 const T = (v, n) => String(v ?? "").slice(0, n);
 const arr = (a, n) => (Array.isArray(a) ? a : []).slice(0, n);
+const item = x => {
+  if (typeof x === "string") { const [n, s] = x.split("|"); return { name: T(String(n).trim(), 40), sym: T(String(s || "").trim(), 2), note: "" }; }
+  x = x || {}; return { name: T(x.name, 40), sym: T(x.sym, 2), note: T(x.note, 200) };
+};
+const kv = (a, n) => arr(a, n).map(x => ({ key: T(x && x.key, 20), value: T(x && x.value, 80) }));
 function cleanContact(c) {
   c = c || {};
   const ok = (v, re) => { const t = String(v ?? "").trim().slice(0, 200); return re.test(t) ? t : ""; };
@@ -52,15 +57,16 @@ function clean(b) {
   if (!b || typeof b !== "object") throw "invalid body";
   const s = b.settings || {};
   return {
-    settings: { lead: T(s.lead, 400), openToWork: !!s.openToWork, openText: T(s.openText, 80), about: T(s.about, 1200) },
+    settings: { lead: T(s.lead, 400), openToWork: !!s.openToWork, openText: T(s.openText, 80), about: T(s.about, 1200), name: T(s.name, 60), phrases: arr(s.phrases, 8).map(x => T(x, 60)), contactLead: T(s.contactLead, 200), booksIntro: T(s.booksIntro, 300), footer: T(s.footer, 200), skillsTitle: T(s.skillsTitle, 80), skillsIntro: T(s.skillsIntro, 200) },
     projects: arr(b.projects, 30).map(p => ({ date: T(p.date, 40), title: T(p.title, 100), desc: T(p.desc, 500), result: T(p.result, 120), link: /^https?:\/\/[^\s"'<>]{1,200}$/.test(p.link || "") ? p.link : "", tags: arr(p.tags, 8).map(t => T(t, 30)) })),
     books: arr(b.books, 30).map(k => ({ type: ["nf", "sf", "f"].includes(k.type) ? k.type : "nf", title: T(k.title, 120), author: T(k.author, 80), line: T(k.line, 300),
       cover: /^(\/covers\/[\w.-]+|\/api\/img\?id=[a-f0-9]{16})$/.test(k.cover || "") ? k.cover : "" })),
     experience: arr(b.experience, 20).map(e => ({ role: T(e.role, 100), company: T(e.company, 100), dates: T(e.dates, 60), bullets: arr(e.bullets, 12).map(x => T(x, 300)) })),
-    skills: arr(b.skills, 20).map(k => ({ category: T(k.category, 60), items: arr(k.items, 30).map(x => T(x, 40)) })),
+    skills: arr(b.skills, 20).map(k => ({ category: T(k.category, 60), items: arr(k.items, 40).map(item) })),
     certs: arr(b.certs, 30).map(c => ({ date: T(c.date, 40), title: T(c.title, 120), issuer: T(c.issuer, 100) })),
     education: arr(b.education, 10).map(c => ({ date: T(c.date, 40), title: T(c.title, 120), issuer: T(c.issuer, 100) })),
     stats: arr(b.stats, 6).map(x => ({ value: T(x.value, 20), label: T(x.label, 60) })),
+    terminal: kv(b.terminal, 12), roleYaml: kv(b.roleYaml, 10),
     contact: cleanContact(b.contact)
   };
 }
