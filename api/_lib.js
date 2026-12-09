@@ -43,8 +43,8 @@ const handler = (methods, fn) => async (req, res) => {
 const T = (v, n) => String(v ?? "").slice(0, n);
 const arr = (a, n) => (Array.isArray(a) ? a : []).slice(0, n);
 const item = x => {
-  if (typeof x === "string") { const [n, s] = x.split("|"); return { name: T(String(n).trim(), 40), sym: T(String(s || "").trim(), 2), note: "" }; }
-  x = x || {}; return { name: T(x.name, 40), sym: T(x.sym, 2), note: T(x.note, 200) };
+  if (typeof x === "string") { const [n, s] = x.split("|"); return { name: T(String(n).trim(), 40), sym: T(String(s || "").trim(), 2), note: "", entries: [] }; }
+  x = x || {}; return { name: T(x.name, 40), sym: T(x.sym, 2), note: T(x.note, 200), entries: arr(x.entries, 8).map(e => ({ head: T(e && e.head, 120), meta: T(e && e.meta, 60), lines: arr(e && e.lines, 10).map(l => T(l, 300)) })) };
 };
 const kv = (a, n) => arr(a, n).map(x => ({ key: T(x && x.key, 20), value: T(x && x.value, 80) }));
 function cleanContact(c) {
