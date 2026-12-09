@@ -14,7 +14,9 @@
         "Jenkins",
         "Harbor",
         "Docker Compose"
-      ]
+      ],
+      "result": "",
+      "link": ""
     },
     {
       "date": "Aug 2024 – May 2025",
@@ -23,7 +25,9 @@
       "tags": [
         "Kong",
         "API Gateway"
-      ]
+      ],
+      "result": "",
+      "link": ""
     },
     {
       "date": "Feb 2023 – Jun 2024",
@@ -31,6 +35,19 @@
       "desc": "Hardware and software installation, monitoring, networking and network maintenance.",
       "tags": [
         "Networking",
+        "Monitoring"
+      ],
+      "result": "",
+      "link": ""
+    },
+    {
+      "date": "Open source",
+      "title": "Monitoring stack",
+      "desc": "A ready-to-use monitoring stack built around Grafana, published on my GitHub.",
+      "result": "",
+      "link": "https://github.com/Ermawan1924/monitoring-grafana-stack",
+      "tags": [
+        "Grafana",
         "Monitoring"
       ]
     }
@@ -238,7 +255,7 @@
   "stats": [
     {
       "value": "3+",
-      "label": "Years in DevOps & infra roles"
+      "label": "Years in IT & infrastructure"
     },
     {
       "value": "OCP",
@@ -249,14 +266,15 @@
       "label": "API gateway for Telkomsel"
     },
     {
-      "value": "7+",
+      "value": "6",
       "label": "Certificates & trainings"
     }
   ],
   "contact": {
     "email": "ermawanbanyubiru@gmail.com",
-    "phone": "+62 813-1640-3925",
+    "phone": "",
     "linkedin": "https://www.linkedin.com/in/ermawan-banyubiru-077841220/",
-    "website": "https://ermawan-portofolio.vercel.app"
+    "website": "https://ermawan-portofolio.vercel.app",
+    "github": "https://github.com/Ermawan1924"
   }
 }

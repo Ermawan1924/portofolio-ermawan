@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Syntax check API
+        run: for f in api/*.js; do node --check "$f"; done
+      - name: Syntax check inline page scripts
+        run: |
+          node -e '
+          const fs=require("fs"),cp=require("child_process");
+          for(const f of ["public/index.html","public/admin.html"]){
+            const h=fs.readFileSync(f,"utf8");
+            const js=[...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join("\n");
+            fs.writeFileSync("/tmp/x.js",js); cp.execSync("node --check /tmp/x.js"); console.log(f,"ok");
+          }'
+      - name: Validate seed JSON
+        run: node -e 'JSON.parse(require("fs").readFileSync("api/_seed.json","utf8")); console.log("seed ok")'

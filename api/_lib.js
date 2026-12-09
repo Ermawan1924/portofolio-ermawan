@@ -46,14 +46,14 @@ function cleanContact(c) {
   c = c || {};
   const ok = (v, re) => { const t = String(v ?? "").trim().slice(0, 200); return re.test(t) ? t : ""; };
   return { email: ok(c.email, /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/), phone: ok(c.phone, /^\+?\d[\d\s()-]{5,24}$/),
-    linkedin: ok(c.linkedin, /^https?:\/\/[^\s"'<>]+$/), website: ok(c.website, /^https?:\/\/[^\s"'<>]+$/) };
+    linkedin: ok(c.linkedin, /^https?:\/\/[^\s"'<>]+$/), github: ok(c.github, /^https?:\/\/[^\s"'<>]+$/), website: ok(c.website, /^https?:\/\/[^\s"'<>]+$/) };
 }
 function clean(b) {
   if (!b || typeof b !== "object") throw "invalid body";
   const s = b.settings || {};
   return {
     settings: { lead: T(s.lead, 400), openToWork: !!s.openToWork, openText: T(s.openText, 80), about: T(s.about, 1200) },
-    projects: arr(b.projects, 30).map(p => ({ date: T(p.date, 40), title: T(p.title, 100), desc: T(p.desc, 500), tags: arr(p.tags, 8).map(t => T(t, 30)) })),
+    projects: arr(b.projects, 30).map(p => ({ date: T(p.date, 40), title: T(p.title, 100), desc: T(p.desc, 500), result: T(p.result, 120), link: /^https?:\/\/[^\s"'<>]{1,200}$/.test(p.link || "") ? p.link : "", tags: arr(p.tags, 8).map(t => T(t, 30)) })),
     books: arr(b.books, 30).map(k => ({ type: ["nf", "sf", "f"].includes(k.type) ? k.type : "nf", title: T(k.title, 120), author: T(k.author, 80), line: T(k.line, 300),
       cover: /^(\/covers\/[\w.-]+|\/api\/img\?id=[a-f0-9]{16})$/.test(k.cover || "") ? k.cover : "" })),
     experience: arr(b.experience, 20).map(e => ({ role: T(e.role, 100), company: T(e.company, 100), dates: T(e.dates, 60), bullets: arr(e.bullets, 12).map(x => T(x, 300)) })),
